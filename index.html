@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conecta con Sentido — Viajes que transforman</title>
+<meta name="description" content="Viajes grupales con propósito. Experiencias transformadoras para mujeres que buscan reconectarse con ellas mismas a través del viaje consciente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ─── TOKENS ─────────────────────────────────────────── */
+  :root {
+    --cream:   #F7F0E6;
+    --sand:    #E8D9C0;
+    --terr1:   #C9874A;
+    --terr2:   #8B4A2A;
+    --terr3:   #5C2E14;
+    --dark:    #2C1F0E;
+    --white:   #FDFAF5;
+    --muted:   #9A8570;
+    --serif:   'Cormorant Garamond', Georgia, serif;
+    --sans:    'DM Sans', system-ui, sans-serif;
+    --r:       0.5rem;
+  }
+
+  /* ─── RESET ──────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  img { display: block; width: 100%; object-fit: cover; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+
+  /* ─── TYPOGRAPHY ─────────────────────────────────────── */
+  .display {
+    font-family: var(--serif);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .display-xl { font-size: clamp(3rem, 8vw, 7rem); }
+  .display-lg { font-size: clamp(2.2rem, 5vw, 4.2rem); }
+  .display-md { font-size: clamp(1.6rem, 3vw, 2.6rem); }
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terr1);
+  }
+  .body-lg { font-size: 1.05rem; line-height: 1.75; }
+  .body-sm { font-size: 0.875rem; color: var(--muted); }
+
+  /* ─── LAYOUT ─────────────────────────────────────────── */
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; }
+  .section { padding: 6rem 0; }
+  .section-sm { padding: 3.5rem 0; }
+
+  /* ─── BUTTONS ────────────────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--terr2);
+    color: var(--cream);
+  }
+  .btn-primary:hover { background: var(--terr3); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--dark);
+    border: 1px solid var(--dark);
+  }
+  .btn-outline:hover { background: var(--dark); color: var(--cream); }
+  .btn-light {
+    background: var(--cream);
+    color: var(--terr2);
+  }
+  .btn-light:hover { background: var(--white); }
+
+  /* ─── NAV ────────────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(247, 240, 230, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 0.9rem 1.5rem;
+    box-shadow: 0 1px 0 rgba(44,31,14,0.08);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    transition: color 0.4s;
+  }
+  nav.scrolled .nav-logo { color: var(--dark); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+  }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(253,250,245,0.85);
+    transition: color 0.3s;
+  }
+  nav.scrolled .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--terr1) !important; }
+  .nav-cta {
+    font-size: 0.75rem;
+    padding: 0.65rem 1.4rem;
+  }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--white); transition: all 0.3s; display: block; }
+  nav.scrolled .hamburger span { background: var(--dark); }
+
+  /* ─── HERO ───────────────────────────────────────────── */
+  #hero {
+    min-height: 100svh;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 5rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgba(44,31,14,0.75) 0%, rgba(44,31,14,0.15) 50%, rgba(44,31,14,0.05) 100%),
+      linear-gradient(135deg, #8B6B4A 0%, #C17C3A 30%, #7A5230 60%, #3D2410 100%);
+    /* Replace background-image with: url('TU-FOTO-HERO.jpg') center/cover */
+  }
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+  }
+  .hero-eyebrow {
+    color: var(--sand);
+    opacity: 0.9;
+    margin-bottom: 1.2rem;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+  .hero-title {
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--sand);
+  }
+  .hero-sub {
+    color: rgba(253,250,245,0.8);
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 1s ease 0.8s both;
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(253,250,245,0.5);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: fadeIn 1s ease 1.2s both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, transparent, rgba(253,250,245,0.5));
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  .hero-stats {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 3rem;
+    animation: fadeUp 1s ease 1s both;
+  }
+  .hero-stat {
+    text-align: center;
+    color: var(--white);
+  }
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(253,250,245,0.6);
+  }
+
+  /* ─── TRUST BAR ──────────────────────────────────────── */
+  #trust {
+    background: var(--dark);
+    padding: 1.2rem 0;
+    overflow: hidden;
+  }
+  .trust-track {
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .trust-item {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(253,250,245,0.45);
+    flex-shrink: 0;
+  }
+  .trust-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--terr1);
+    flex-shrink: 0;
+  }
+
+  /* ─── MANIFESTO ──────────────────────────────────────── */
+  #manifesto {
+    background: var(--white);
+  }
+  .manifesto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .manifesto-visual {
+    position: relative;
+    height: 520px;
+  }
+  .manifesto-img-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 75%;
+    height: 82%;
+    background: linear-gradient(135deg, #C9874A, #8B4A2A);
+    /* Replace with: url('foto-grupal.jpg') center/cover */
+    border-radius: 4px;
+  }
+  .manifesto-img-accent {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 52%;
+    height: 48%;
+    background: linear-gradient(135deg, #E8D9C0, #C9874A88);
+    /* Replace with: url('foto-detalle.jpg') center/cover */
+    border-radius: 4px;
+    border: 4px solid var(--white);
+  }
+  .manifesto-tag {
+    position: absolute;
+    top: 2rem; right: 2rem;
+    background: var(--terr2);
+    color: var(--cream);
+    padding: 0.75rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .manifesto-text .eyebrow { margin-bottom: 1rem; }
+  .manifesto-text h2 { margin-bottom: 1.5rem; color: var(--dark); }
+  .manifesto-text p { margin-bottom: 1.2rem; color: var(--muted); }
+  .manifesto-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .value-item {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .value-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--terr1);
+    margin-top: 0.55rem;
+    flex-shrink: 0;
+  }
+  .value-label {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--dark);
+  }
+
+  /* ─── EXPERIENCES ────────────────────────────────────── */
+  #experiences {
+    background: var(--cream);
+  }
+  .experiences-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+  }
+  .experiences-header h2 { max-width: 460px; }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .exp-card {
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+    position: relative;
+  }
+  .exp-card:hover { transform: translateY(-4px); }
+  .exp-card:hover .exp-img { transform: scale(1.05); }
+  .exp-img-wrap {
+    height: 320px;
+    overflow: hidden;
+    position: relative;
+  }
+  .exp-img {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s ease;
+    object-fit: cover;
+  }
+  .exp-img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: rgba(253,250,245,0.5);
+  }
+  .exp-year-tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(247,240,230,0.15);
+    backdrop-filter: blur(8px);
+    color: var(--white);
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid rgba(253,250,245,0.2);
+  }
+  .exp-body {
+    padding: 1.5rem;
+    background: var(--white);
+  }
+  .exp-dest {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+    color: var(--dark);
+  }
+  .exp-desc { font-size: 0.875rem; color: var(--muted); margin-bottom: 1rem; }
+  .exp-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--terr1);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── TESTIMONIALS ───────────────────────────────────── */
+  #testimonials {
+    background: var(--dark);
+    overflow: hidden;
+  }
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .testimonials-header h2 { color: var(--white); }
+  .testimonials-header .eyebrow { color: var(--terr1); }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .testi-card {
+    background: rgba(253,250,245,0.05);
+    border: 1px solid rgba(253,250,245,0.08);
+    border-radius: 8px;
+    padding: 2rem;
+    transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(201,135,74,0.3); }
+  .testi-quote {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: rgba(253,250,245,0.85);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .testi-quote::before { content: '"'; color: var(--terr1); font-size: 2rem; line-height: 0; vertical-align: -0.4rem; margin-right: 0.2rem; }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .testi-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--terr1), var(--terr2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--cream);
+    flex-shrink: 0;
+  }
+  .testi-name {
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--white);
+  }
+  .testi-trip {
+    font-size: 0.75rem;
+    color: var(--terr1);
+    margin-top: 0.15rem;
+  }
+
+  /* ─── NEXT TRIPS ─────────────────────────────────────── */
+  #trips {
+    background: var(--white);
+  }
+  .trips-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .trips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  .trip-card {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--sand);
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .trip-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(44,31,14,0.12);
+  }
+  .trip-hero {
+    height: 240px;
+    position: relative;
+    overflow: hidden;
+  }
+  .trip-hero-bg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease;
+  }
+  .trip-card:hover .trip-hero-bg { transform: scale(1.04); }
+  .trip-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .badge-open { background: rgba(90,158,111,0.15); color: #2D7A4A; border: 1px solid rgba(90,158,111,0.3); }
+  .badge-few { background: rgba(201,135,74,0.15); color: #8B4A1A; border: 1px solid rgba(201,135,74,0.3); }
+  .trip-body { padding: 1.75rem; }
+  .trip-dest {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 0.25rem;
+    color: var(--dark);
+  }
+  .trip-tagline {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .trip-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--sand);
+    border-bottom: 1px solid var(--sand);
+  }
+  .trip-detail-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+  .trip-detail-val {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--dark);
+  }
+  .trip-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .trip-price-amt {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--dark);
+  }
+  .trip-price-label { font-size: 0.75rem; color: var(--muted); }
+  .trip-actions { display: flex; gap: 0.75rem; }
+
+  /* ─── CALL BOOKING ───────────────────────────────────── */
+  #booking {
+    background: linear-gradient(135deg, var(--terr2) 0%, var(--terr3) 100%);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .booking-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(253,250,245,0.08);
+  }
+  #booking .eyebrow { color: var(--sand); opacity: 0.8; margin-bottom: 1.2rem; }
+  #booking h2 { color: var(--white); margin-bottom: 1.5rem; }
+  #booking p { color: rgba(253,250,245,0.7); max-width: 480px; margin: 0 auto 2.5rem; }
+  .booking-steps {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+  .booking-step {
+    text-align: center;
+    color: var(--white);
+  }
+  .booking-step-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    opacity: 0.3;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .booking-step-text {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  /* ─── COMMUNITY ──────────────────────────────────────── */
+  #community {
+    background: var(--cream);
+    text-align: center;
+  }
+  #community h2 { margin-bottom: 1rem; }
+  #community .body-lg { color: var(--muted); max-width: 520px; margin: 0 auto 3rem; }
+  .community-channels {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .channel-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.75rem;
+    background: var(--white);
+    border: 1px solid var(--sand);
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--dark);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .channel-btn:hover { background: var(--dark); color: var(--white); border-color: var(--dark); }
+  .channel-icon { font-size: 1.1rem; }
+
+  /* ─── PODCAST ────────────────────────────────────────── */
+  #podcast {
+    background: var(--white);
+  }
+  .podcast-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .podcast-cover {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--terr3) 50%, var(--terr2) 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .podcast-cover-text {
+    text-align: center;
+    color: var(--cream);
+    z-index: 1;
+  }
+  .podcast-cover-title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-style: italic;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+  .podcast-cover-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+  .podcast-rings {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .podcast-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(253,250,245,0.06);
+  }
+  .podcast-text .eyebrow { margin-bottom: 1rem; }
+  .podcast-text h2 { margin-bottom: 1.2rem; }
+  .podcast-text p { color: var(--muted); margin-bottom: 2rem; }
+
+  /* ─── FOOTER ─────────────────────────────────────────── */
+  footer {
+    background: var(--dark);
+    padding: 4rem 0 2rem;
+    color: rgba(253,250,245,0.6);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand-name {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+  .footer-brand-desc { font-size: 0.875rem; line-height: 1.7; max-width: 280px; margin-bottom: 1.5rem; }
+  .footer-social { display: flex; gap: 0.75rem; }
+  .footer-social a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(253,250,245,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: rgba(253,250,245,0.6);
+    transition: all 0.3s;
+    font-family: var(--sans);
+  }
+  .footer-social a:hover { background: var(--terr1); border-color: var(--terr1); color: var(--white); }
+  .footer-col h4 {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(253,250,245,0.35);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-links a { font-size: 0.875rem; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--terr1); }
+  .footer-newsletter {
+    display: flex;
+    gap: 0;
+    margin-top: 0.5rem;
+  }
+  .footer-newsletter input {
+    flex: 1;
+    background: rgba(253,250,245,0.06);
+    border: 1px solid rgba(253,250,245,0.1);
+    border-right: none;
+    border-radius: 4px 0 0 4px;
+    padding: 0.75rem 1rem;
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    outline: none;
+  }
+  .footer-newsletter input::placeholder { color: rgba(253,250,245,0.3); }
+  .footer-newsletter button {
+    background: var(--terr1);
+    color: var(--white);
+    border: none;
+    border-radius: 0 4px 4px 0;
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    transition: background 0.3s;
+    white-space: nowrap;
+  }
+  .footer-newsletter button:hover { background: var(--terr2); }
+  .footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(253,250,245,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+  }
+  .whatsapp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+    cursor: pointer;
+    z-index: 99;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+  }
+  .whatsapp-float:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 28px rgba(37,211,102,0.45);
+  }
+  .whatsapp-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* ─── ANIMATIONS ─────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.5; transform: scaleY(1); }
+    50%       { opacity: 1;   transform: scaleY(1.15); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .manifesto-grid,
+    .podcast-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .manifesto-visual { height: 320px; }
+    .exp-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .hero-stats { display: none; }
+    .trips-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .display-xl { font-size: 2.6rem; }
+    .display-lg { font-size: 2rem; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .section { padding: 4rem 0; }
+    .experiences-header { flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+    .manifesto-values { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    .booking-steps { gap: 2rem; }
+    .trip-details { grid-template-columns: repeat(2,1fr); }
+    .trip-actions { flex-direction: column; }
+    .testi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Conecta con Sentido</a>
+  <ul class="nav-links">
+    <li><a href="#manifesto">Nosotras</a></li>
+    <li><a href="#experiences">Experiencias</a></li>
+    <li><a href="#trips">Próximos viajes</a></li>
+    <li><a href="#podcast">Podcast</a></li>
+    <li><a href="#booking" class="btn btn-outline nav-cta">Agenda una llamada</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="container">
+    <div class="hero-content">
+      <p class="eyebrow hero-eyebrow">Viajes con propósito · Desde 2020</p>
+      <h1 class="display display-xl hero-title">
+        El viaje más profundo<br>
+        empieza <em>hacia adentro</em>
+      </h1>
+      <p class="hero-sub">
+        Experiencias grupales para mujeres que buscan reconectarse, transformarse y encontrar comunidad a través del viaje consciente.
+      </p>
+      <div class="hero-actions">
+        <a href="#trips" class="btn btn-primary">Ver próximos viajes</a>
+        <a href="#experiences" class="btn btn-light">Ver experiencias pasadas</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">+200</span>
+      <span class="hero-stat-label">Viajeras</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">12</span>
+      <span class="hero-stat-label">Destinos</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">5</span>
+      <span class="hero-stat-label">Años de viajes</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── TRUST BAR ─────────────────────────────────────────── -->
+<div id="trust">
+  <div class="trust-track" id="trustTrack">
+    <span class="trust-item">India</span><span class="trust-dot"></span>
+    <span class="trust-item">Italia</span><span class="trust-dot"></span>
+    <span class="trust-item">México</span><span class="trust-dot"></span>
+    <span class="trust-item">Sierra Nevada</span><span class="trust-dot"></span>
+    <span class="trust-item">Grecia</span><span class="trust-dot"></span>
+    <span class="trust-item">Portugal</span><span class="trust-dot"></span>
+    <span class="trust-item">+200 Viajeras transformadas</span><span class="trust-dot"></span>
+    <span class="trust-item">Comunidad activa</span><span class="trust-dot"></span>
+    <span class="trust-item">India</span><span class="trust-dot"></span>
+    <span class="trust-item">Italia</span><span class="trust-dot"></span>
+    <span class="trust-item">México</span><span class="trust-dot"></span>
+    <span class="trust-item">Sierra Nevada</span><span class="trust-dot"></span>
+    <span class="trust-item">Grecia</span><span class="trust-dot"></span>
+    <span class="trust-item">Portugal</span><span class="trust-dot"></span>
+    <span class="trust-item">+200 Viajeras transformadas</span><span class="trust-dot"></span>
+    <span class="trust-item">Comunidad activa</span><span class="trust-dot"></span>
+  </div>
+</div>
+
+<!-- ── MANIFESTO / QUIÉNES SOMOS ────────────────────────── -->
+<section id="manifesto" class="section">
+  <div class="container">
+    <div class="manifesto-grid">
+      <div class="manifesto-visual reveal">
+        <div class="manifesto-img-main">
+          <!-- REEMPLAZA CON: <img src="foto-equipo.jpg" alt="Dala y Manu, fundadoras" style="width:100%;height:100%;object-fit:cover;border-radius:4px"> -->
+        </div>
+        <div class="manifesto-img-accent">
+          <!-- REEMPLAZA CON: <img src="foto-viajeras.jpg" alt="Comunidad" style="width:100%;height:100%;object-fit:cover;border-radius:4px"> -->
+        </div>
+        <div class="manifesto-tag">Dala & Manu</div>
+      </div>
+      <div class="manifesto-text reveal">
+        <p class="eyebrow">Quiénes somos</p>
+        <h2 class="display display-lg">No somos una agencia de viajes</h2>
+        <p class="body-lg">Somos Dala y Manu, y llevamos años acompañando a mujeres en algo que va mucho más allá de conocer destinos: el viaje hacia su versión más auténtica.</p>
+        <p>Conecta con Sentido nació de nuestra propia búsqueda. De entender que los lugares más poderosos del mundo no son los más fotografiados, sino los que nos devuelven a nosotras mismas.</p>
+        <p>Cada experiencia que diseñamos tiene un propósito: crear el espacio para que algo en ti se mueva, se suelte, o florezca.</p>
+        <div class="manifesto-values">
+          <div class="value-item">
+            <span class="value-dot"></span>
+            <span class="value-label">Viajes con intención</span>
+          </div>
+          <div class="value-item">
+            <span class="value-dot"></span>
+            <span class="value-label">Comunidad genuina</span>
+          </div>
+          <div class="value-item">
+            <span class="value-dot"></span>
+            <span class="value-label">Transformación real</span>
+          </div>
+          <div class="value-item">
+            <span class="value-dot"></span>
+            <span class="value-label">Seguridad y cuidado</span>
+          </div>
+          <div class="value-item">
+            <span class="value-dot"></span>
+            <span class="value-label">Destinos con alma</span>
+          </div>
+          <div class="value-item">
+            <span class="value-dot"></span>
+            <span class="value-label">Experiencias irrepetibles</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PAST EXPERIENCES ──────────────────────────────────── -->
+<section id="experiences" class="section">
+  <div class="container">
+    <div class="experiences-header reveal">
+      <div>
+        <p class="eyebrow">Experiencias realizadas</p>
+        <h2 class="display display-lg">Destinos que<br>ya cambiaron vidas</h2>
+      </div>
+      <a href="#" class="btn btn-outline">Ver todas</a>
+    </div>
+    <div class="exp-grid">
+
+      <div class="exp-card reveal">
+        <div class="exp-img-wrap">
+          <div class="exp-img-placeholder" style="background:linear-gradient(135deg,#8B6B4A,#C17C3A)">
+            <!-- REEMPLAZA: <img src="india.jpg" alt="India 2024" class="exp-img"> -->
+            India
+          </div>
+          <span class="exp-year-tag">2024</span>
+        </div>
+        <div class="exp-body">
+          <div class="exp-dest">India</div>
+          <p class="exp-desc">Un amplificador cuántico del caos y el orden propio. Ritual de iniciación para el alma.</p>
+          <div class="exp-meta">
+            <span>18 viajeras</span>
+            <span>·</span>
+            <span>14 días</span>
+            <span>·</span>
+            <span>Rajastán & Rishikesh</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-img-wrap">
+          <div class="exp-img-placeholder" style="background:linear-gradient(135deg,#6B7A5A,#A3915C)">
+            <!-- REEMPLAZA: <img src="sierra.jpg" alt="Sierra Nevada" class="exp-img"> -->
+            Sierra Nevada
+          </div>
+          <span class="exp-year-tag">2023</span>
+        </div>
+        <div class="exp-body">
+          <div class="exp-dest">Sierra Nevada</div>
+          <p class="exp-desc">Retiro espiritual con la comunidad Arhuaca. El silencio como maestro.</p>
+          <div class="exp-meta">
+            <span>12 viajeras</span>
+            <span>·</span>
+            <span>7 días</span>
+            <span>·</span>
+            <span>Colombia</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-img-wrap">
+          <div class="exp-img-placeholder" style="background:linear-gradient(135deg,#4A5E6B,#7A9BAA)">
+            <!-- REEMPLAZA: <img src="grecia.jpg" alt="Grecia" class="exp-img"> -->
+            Grecia
+          </div>
+          <span class="exp-year-tag">2023</span>
+        </div>
+        <div class="exp-body">
+          <div class="exp-dest">Grecia</div>
+          <p class="exp-desc">Entre islas y mitos. El mar Egeo como espejo del alma mediterránea.</p>
+          <div class="exp-meta">
+            <span>14 viajeras</span>
+            <span>·</span>
+            <span>10 días</span>
+            <span>·</span>
+            <span>Santorini & Naxos</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ──────────────────────────────────────── -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <p class="eyebrow">Lo que dicen ellas</p>
+      <h2 class="display display-lg" style="color:var(--white)">Palabras que no<br>inventamos nosotras</h2>
+    </div>
+    <div class="testi-grid">
+
+      <div class="testi-card reveal">
+        <p class="testi-quote">A Dala y a Manu las considero mis "alumbradoras". Son capaces de poner la luz en mis posibilidades de expansión. Con total confianza, quisiera que todas las personas del mundo pudieran recibir esto.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">PT</div>
+          <div>
+            <p class="testi-name">Paulina Tejada</p>
+            <p class="testi-trip">India 2024 · Sierra Nevada</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <p class="testi-quote">India me dio vida, me devolvió el color que ni siquiera sabía que había perdido. Despertó en mí un fuego interior y una Kundalini dispuesta para la creación de todos mis anhelos.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">CH</div>
+          <div>
+            <p class="testi-name">Carolina Hoyos</p>
+            <p class="testi-trip">India 2024</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <p class="testi-quote">Nunca imaginé que un viaje pudiera hacerme sentir tan acompañada y al mismo tiempo tan libre. Esta comunidad se convirtió en mi segunda familia.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MS</div>
+          <div>
+            <p class="testi-name">María Sofía</p>
+            <p class="testi-trip">Grecia 2023</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <p class="testi-quote">Llegué buscando un descanso y me encontré a mí misma. El cuidado de Dala y Manu es genuino, se nota en cada detalle. Volveré cada año que pueda.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">VR</div>
+          <div>
+            <p class="testi-name">Valentina Ríos</p>
+            <p class="testi-trip">Sierra Nevada 2023</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:2rem" class="reveal">
+      <a href="https://www.instagram.com/conectaconsentido/" target="_blank" class="btn btn-outline" style="border-color:rgba(253,250,245,0.3);color:var(--white)">
+        Ver más en Instagram ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEXT TRIPS ────────────────────────────────────────── -->
+<section id="trips" class="section">
+  <div class="container">
+    <div class="trips-header reveal">
+      <p class="eyebrow">Próximas experiencias</p>
+      <h2 class="display display-lg">¿Te unes?</h2>
+      <p class="body-lg" style="color:var(--muted);max-width:480px;margin:1rem auto 0">Los cupos son limitados. Diseñado para grupos pequeños donde cada viajera importa.</p>
+    </div>
+    <div class="trips-grid">
+
+      <div class="trip-card reveal">
+        <div class="trip-hero">
+          <div class="trip-hero-bg" style="background:linear-gradient(160deg,#8B6B4A,#C17C3A,#5C2E14)">
+            <!-- REEMPLAZA: <img src="india-2025.jpg" style="width:100%;height:100%;object-fit:cover"> -->
+          </div>
+          <span class="trip-badge badge-few">Últimos cupos</span>
+        </div>
+        <div class="trip-body">
+          <div class="trip-dest">India</div>
+          <p class="trip-tagline">Rajastán · Rishikesh · Varanasi — El gran amplificador</p>
+          <div class="trip-details">
+            <div>
+              <p class="trip-detail-label">Fechas</p>
+              <p class="trip-detail-val">Oct 2025</p>
+            </div>
+            <div>
+              <p class="trip-detail-label">Duración</p>
+              <p class="trip-detail-val">14 días</p>
+            </div>
+            <div>
+              <p class="trip-detail-label">Grupo</p>
+              <p class="trip-detail-val">Máx. 16</p>
+            </div>
+          </div>
+          <div class="trip-price">
+            <span class="trip-price-amt">$3,800</span>
+            <span class="trip-price-label">USD · todo incluido</span>
+          </div>
+          <div class="trip-actions">
+            <a href="#booking" class="btn btn-primary" style="flex:1;justify-content:center">Separar mi cupo</a>
+            <a href="#" class="btn btn-outline" style="flex:1;justify-content:center">Ver itinerario</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="trip-card reveal">
+        <div class="trip-hero">
+          <div class="trip-hero-bg" style="background:linear-gradient(160deg,#6B7A4A,#A3915C,#3D4A2A)">
+            <!-- REEMPLAZA: <img src="italia-2025.jpg" style="width:100%;height:100%;object-fit:cover"> -->
+          </div>
+          <span class="trip-badge badge-open">Cupos disponibles</span>
+        </div>
+        <div class="trip-body">
+          <div class="trip-dest">Italia</div>
+          <p class="trip-tagline">Toscana · Roma · Amalfi — La ruta del placer</p>
+          <div class="trip-details">
+            <div>
+              <p class="trip-detail-label">Fechas</p>
+              <p class="trip-detail-val">Nov 2025</p>
+            </div>
+            <div>
+              <p class="trip-detail-label">Duración</p>
+              <p class="trip-detail-val">12 días</p>
+            </div>
+            <div>
+              <p class="trip-detail-label">Grupo</p>
+              <p class="trip-detail-val">Máx. 14</p>
+            </div>
+          </div>
+          <div class="trip-price">
+            <span class="trip-price-amt">$3,200</span>
+            <span class="trip-price-label">USD · todo incluido</span>
+          </div>
+          <div class="trip-actions">
+            <a href="#booking" class="btn btn-primary" style="flex:1;justify-content:center">Separar mi cupo</a>
+            <a href="#" class="btn btn-outline" style="flex:1;justify-content:center">Ver itinerario</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOKING / CALL CTA ────────────────────────────────── -->
+<section id="booking" class="section">
+  <div class="booking-bg-circle" style="width:600px;height:600px;top:-200px;left:-200px"></div>
+  <div class="booking-bg-circle" style="width:400px;height:400px;bottom:-100px;right:-100px"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <p class="eyebrow">Agenda una llamada</p>
+    <h2 class="display display-lg">¿Sientes el llamado?<br>Hablemos.</h2>
+    <p>Una conversación de 20 minutos para resolver todas tus dudas, conocernos y ver si esta experiencia es para ti. Sin compromiso, sin presión.</p>
+    <div class="booking-steps">
+      <div class="booking-step">
+        <span class="booking-step-num">01</span>
+        <span class="booking-step-text">Elige tu horario</span>
+      </div>
+      <div class="booking-step">
+        <span class="booking-step-num">02</span>
+        <span class="booking-step-text">Hablamos 20 min</span>
+      </div>
+      <div class="booking-step">
+        <span class="booking-step-num">03</span>
+        <span class="booking-step-text">Separas tu cupo</span>
+      </div>
+    </div>
+    <!-- REEMPLAZA ESTE BOTÓN CON TU LINK DE CALENDLY -->
+    <a href="https://calendly.com/conectaconsentido" target="_blank" class="btn btn-light" style="font-size:0.85rem;padding:1rem 2.5rem">
+      Agendar llamada gratuita →
+    </a>
+    <p style="margin-top:1.2rem;font-size:0.78rem;opacity:0.5">O escríbenos por WhatsApp si prefieres</p>
+  </div>
+</section>
+
+<!-- ── COMMUNITY ─────────────────────────────────────────── -->
+<section id="community" class="section-sm section">
+  <div class="container">
+    <p class="eyebrow reveal">Comunidad CSS</p>
+    <h2 class="display display-md reveal" style="margin-bottom:.5rem">No estamos solos en este camino</h2>
+    <p class="body-lg reveal">Únete a nuestra comunidad de viajeras del autoconocimiento. Contenido exclusivo, primicia de lanzamientos y una tribu que te entiende.</p>
+    <div class="community-channels reveal">
+      <a href="https://www.instagram.com/conectaconsentido/" target="_blank" class="channel-btn">
+        <span class="channel-icon">◈</span> Instagram
+      </a>
+      <a href="https://youtube.com/@conectaconsentido1868" target="_blank" class="channel-btn">
+        <span class="channel-icon">▷</span> YouTube
+      </a>
+      <a href="#" class="channel-btn">
+        <span class="channel-icon">●</span> Canal WhatsApp
+      </a>
+      <a href="#" class="channel-btn">
+        <span class="channel-icon">◎</span> Telegram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── PODCAST ────────────────────────────────────────────── -->
+<section id="podcast" class="section">
+  <div class="container">
+    <div class="podcast-grid">
+      <div class="podcast-cover reveal">
+        <div class="podcast-rings">
+          <div class="podcast-ring" style="width:200px;height:200px"></div>
+          <div class="podcast-ring" style="width:300px;height:300px"></div>
+          <div class="podcast-ring" style="width:400px;height:400px"></div>
+        </div>
+        <div class="podcast-cover-text">
+          <div class="podcast-cover-title">El viaje es<br>hacia adentro</div>
+          <div class="podcast-cover-sub">Conecta con Sentido · Podcast</div>
+        </div>
+      </div>
+      <div class="podcast-text reveal">
+        <p class="eyebrow">Podcast</p>
+        <h2 class="display display-md">El viaje es hacia adentro</h2>
+        <p>Experiencias, aventuras y las historias que nos hubiera encantado que nos dijeran antes de perdernos tanto — para por fin encontrarnos viajando hacia nuestro interior.</p>
+        <p>Cada episodio es un mapa para acortarte camino. Para que sepas que no estás sola en este viaje del alma.</p>
+        <a href="https://open.spotify.com/show/0fXT7qHzbK5ClDX58Sw9hV" target="_blank" class="btn btn-primary">
+          Escuchar en Spotify ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Conecta con Sentido</div>
+        <p class="footer-brand-desc">Viajes grupales con propósito para mujeres que buscan transformarse. Comunidad, consciencia y destinos que cambian vidas.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/conectaconsentido/" target="_blank">IG</a>
+          <a href="https://youtube.com/@conectaconsentido1868" target="_blank">YT</a>
+          <a href="https://open.spotify.com/show/0fXT7qHzbK5ClDX58Sw9hV" target="_blank">SP</a>
+        </div>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul class="footer-links">
+          <li><a href="#manifesto">Quiénes somos</a></li>
+          <li><a href="#experiences">Experiencias</a></li>
+          <li><a href="#trips">Próximos viajes</a></li>
+          <li><a href="#testimonials">Testimonios</a></li>
+          <li><a href="#podcast">Podcast</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul class="footer-links">
+          <li><a href="#booking">Agenda una llamada</a></li>
+          <!-- REEMPLAZA con tu número real -->
+          <li><a href="https://wa.me/573000000000" target="_blank">WhatsApp</a></li>
+          <li><a href="mailto:hola@conectaconsentido.com">hola@conectaconsentido.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <p style="font-size:0.8rem;margin-bottom:0.75rem">Recibe primero los lanzamientos y contenido exclusivo.</p>
+        <!-- REEMPLAZA action con tu link de Mailchimp / Brevo -->
+        <div class="footer-newsletter">
+          <input type="email" placeholder="tu@email.com">
+          <button type="button">Unirme</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Conecta con Sentido · Todos los derechos reservados</span>
+      <span>Hecho con intención ✦</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── WHATSAPP FLOAT ─────────────────────────────────────── -->
+<!-- REEMPLAZA el número con el tuyo real -->
+<a href="https://wa.me/573000000000?text=Hola!%20Quiero%20saber%20más%20sobre%20los%20próximos%20viajes." target="_blank" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.557 4.118 1.529 5.845L.057 23.487c-.073.273.178.525.452.453l5.729-1.498A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.943 0-3.761-.559-5.29-1.524l-.379-.228-3.9 1.02 1.036-3.792-.247-.393A9.803 9.803 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/>
+  </svg>
+</a>
+
+<!-- ── SCRIPTS ────────────────────────────────────────────── -->
+<script>
+  // Nav scroll behavior
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Mobile menu
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    const isOpen = links.style.display === 'flex';
+    links.style.cssText = isOpen ? '' : `
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--dark);
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      z-index: 99;
+    `;
+    if (!isOpen) {
+      links.querySelectorAll('a').forEach(a => {
+        a.style.cssText = 'color: var(--cream); font-size: 1.5rem; letter-spacing: 0.05em;';
+        a.addEventListener('click', toggleMenu, { once: true });
+      });
+    }
+  }
+</script>
+</body>
+</html>
